@@ -1,0 +1,1006 @@
+<!--<!DOCTYPE html>-->
+<!--<html xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>CMS Dashboard</title>-->
+<!--    <link rel="icon" href="/favicon.ico" type="image/x-icon">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">-->
+<!--    <style>-->
+<!--        /* General Reset and Base Styles */-->
+<!-- * {-->
+<!--     margin: 0;-->
+<!--     padding: 0;-->
+<!--     box-sizing: border-box;-->
+<!-- }-->
+
+<!-- body {-->
+<!--     font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;-->
+<!--     background-color: #eef2f6;-->
+<!--     color: #2c3e50;-->
+<!--     line-height: 1.5;-->
+<!--     font-size: 16px;-->
+<!--     overflow-x: hidden;-->
+<!-- }-->
+
+<!-- /* Header Styles */-->
+<!-- header {-->
+<!--     background: linear-gradient(135deg, #6b46c1 0%, #9f7aea 100%);-->
+<!--     color: #ffffff;-->
+<!--     padding: 12px 20px;-->
+<!--     display: flex;-->
+<!--     justify-content: space-between;-->
+<!--     align-items: center;-->
+<!--     position: fixed;-->
+<!--     width: 100%;-->
+<!--     top: 0;-->
+<!--     z-index: 1000;-->
+<!--     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);-->
+<!-- }-->
+
+<!-- .welcome {-->
+<!--     font-size: 1rem;-->
+<!--     font-weight: 600;-->
+<!--     margin-left: 260px;-->
+<!--     letter-spacing: 0.03em;-->
+<!-- }-->
+
+<!-- .logout {-->
+<!--     background-color: #e53e3e;-->
+<!--     color: #ffffff;-->
+<!--     border: none;-->
+<!--     padding: 8px 18px;-->
+<!--     border-radius: 20px;-->
+<!--     cursor: pointer;-->
+<!--     font-weight: 500;-->
+<!--     font-size: 0.9rem;-->
+<!--     transition: all 0.3s ease;-->
+<!-- }-->
+
+<!-- .logout:hover {-->
+<!--     background-color: #c53030;-->
+<!--     transform: scale(1.05);-->
+<!-- }-->
+
+<!-- .logout:active {-->
+<!--     transform: scale(1);-->
+<!-- }-->
+
+<!-- /* Sidebar Styles */-->
+<!-- .sidebar {-->
+<!--     background: #ffffff;-->
+<!--     color: #2c3e50;-->
+<!--     height: 100vh;-->
+<!--     position: fixed;-->
+<!--     width: 240px;-->
+<!--     padding-top: 70px;-->
+<!--     border-right: 1px solid #e2e8f0;-->
+<!--     transition: width 0.3s ease;-->
+<!--     overflow-y: auto;-->
+<!-- }-->
+
+<!-- .sidebar::-webkit-scrollbar {-->
+<!--     width: 5px;-->
+<!-- }-->
+
+<!-- .sidebar::-webkit-scrollbar-thumb {-->
+<!--     background: #cbd5e0;-->
+<!--     border-radius: 10px;-->
+<!-- }-->
+
+<!-- .sidebar a {-->
+<!--     color: #4a5568;-->
+<!--     text-decoration: none;-->
+<!--     display: flex;-->
+<!--     align-items: center;-->
+<!--     padding: 10px 15px;-->
+<!--     border-radius: 10px;-->
+<!--     margin: 5px 8px;-->
+<!--     font-size: 0.9rem;-->
+<!--     font-weight: 500;-->
+<!--     transition: all 0.3s ease;-->
+<!-- }-->
+
+<!-- .sidebar a:hover {-->
+<!--     background-color: #edf2f7;-->
+<!--     color: #6b46c1;-->
+<!--     transform: translateX(3px);-->
+<!-- }-->
+
+<!-- .sidebar .active {-->
+<!--     background-color: #6b46c1;-->
+<!--     color: #ffffff;-->
+<!--     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);-->
+<!-- }-->
+
+<!-- .sidebar .text-muted {-->
+<!--     color: #718096 !important;-->
+<!--     font-size: 0.8rem;-->
+<!--     font-weight: 600;-->
+<!--     text-transform: uppercase;-->
+<!--     padding: 10px 15px;-->
+<!--     margin-bottom: 8px;-->
+<!--     letter-spacing: 0.06em;-->
+<!-- }-->
+
+<!-- /* Main Content Styles */-->
+<!-- .main-content {-->
+<!--     margin-left: 240px;-->
+<!--     margin-top: 60px;-->
+<!--     padding: 25px;-->
+<!--     min-height: calc(100vh - 60px);-->
+<!--     background-color: #eef2f6;-->
+<!--     transition: margin-left 0.3s ease;-->
+<!-- }-->
+
+<!-- .card {-->
+<!--     border-radius: 12px;-->
+<!--     background-color: #ffffff;-->
+<!--     margin-bottom: 20px;-->
+<!--     border: none;-->
+<!--     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);-->
+<!--     transition: all 0.3s ease;-->
+<!-- }-->
+
+<!-- .card:hover {-->
+<!--     transform: translateY(-4px);-->
+<!--     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);-->
+<!-- }-->
+
+<!-- .card-header {-->
+<!--     background: linear-gradient(45deg, #6b46c1 0%, #9f7aea 100%);-->
+<!--     color: #ffffff;-->
+<!--     border-radius: 12px 12px 0 0;-->
+<!--     padding: 14px 18px;-->
+<!--     font-size: 1.05rem;-->
+<!--     font-weight: 600;-->
+<!-- }-->
+
+<!-- .nav-pills .nav-link {-->
+<!--     color: #4a5568;-->
+<!--     font-weight: 500;-->
+<!--     border-radius: 20px;-->
+<!--     padding: 8px 14px;-->
+<!--     margin-right: 6px;-->
+<!--     transition: all 0.3s ease;-->
+<!-- }-->
+
+<!-- .nav-pills .nav-link.active {-->
+<!--     background-color: #6b46c1;-->
+<!--     color: #ffffff;-->
+<!-- }-->
+
+<!-- .badge {-->
+<!--     font-size: 0.7rem;-->
+<!--     padding: 5px 10px;-->
+<!--     border-radius: 10px;-->
+<!--     font-weight: 600;-->
+<!--     background-color: #e2e8f0;-->
+<!--     color: #2c3e50;-->
+<!-- }-->
+
+<!-- .badge.bg-warning {-->
+<!--     background-color: #f6e05e;-->
+<!--     color: #744210;-->
+<!-- }-->
+
+<!-- .badge.bg-info {-->
+<!--     background-color: #63b3ed;-->
+<!--     color: #2a4365;-->
+<!-- }-->
+
+<!-- .badge.bg-success {-->
+<!--     background-color: #68d391;-->
+<!--     color: #2f855a;-->
+<!-- }-->
+
+<!-- .container {-->
+<!--     max-width: 100%;-->
+<!--     padding: 0;-->
+<!-- }-->
+
+<!-- .content {-->
+<!--     padding: 20px;-->
+<!-- }-->
+
+<!-- .alert {-->
+<!--     padding: 14px;-->
+<!--     margin-bottom: 20px;-->
+<!--     border-radius: 10px;-->
+<!--     font-size: 0.9rem;-->
+<!--     border: none;-->
+<!--     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);-->
+<!-- }-->
+
+<!-- .alert-success {-->
+<!--     background-color: #e6fffa;-->
+<!--     color: #2f855a;-->
+<!--     border: 1px solid #b2f5ea;-->
+<!-- }-->
+
+<!-- /* Responsive Design */-->
+<!-- @media (max-width: 992px) {-->
+<!--     .sidebar {-->
+<!--         width: 200px;-->
+<!--     }-->
+
+<!--     .main-content {-->
+<!--         margin-left: 200px;-->
+<!--     }-->
+
+<!--     .welcome {-->
+<!--         margin-left: 220px;-->
+<!--     }-->
+<!-- }-->
+
+<!-- @media (max-width: 768px) {-->
+<!--     .sidebar {-->
+<!--         width: 60px;-->
+<!--         padding-top: 60px;-->
+<!--     }-->
+
+<!--     .sidebar a {-->
+<!--         font-size: 0;-->
+<!--         padding: 10px;-->
+<!--         justify-content: center;-->
+<!--     }-->
+
+<!--     .sidebar a i {-->
+<!--         font-size: 1.1rem;-->
+<!--     }-->
+
+<!--     .sidebar .text-muted {-->
+<!--         display: none;-->
+<!--     }-->
+
+<!--     .main-content {-->
+<!--         margin-left: 60px;-->
+<!--     }-->
+
+<!--     .welcome {-->
+<!--         margin-left: 80px;-->
+<!--         font-size: 0.85rem;-->
+<!--     }-->
+<!-- }-->
+
+<!-- @media (max-width: 576px) {-->
+<!--     header {-->
+<!--         padding: 10px 15px;-->
+<!--     }-->
+
+<!--     .welcome {-->
+<!--         font-size: 0.8rem;-->
+<!--     }-->
+
+<!--     .logout {-->
+<!--         padding: 6px 12px;-->
+<!--         font-size: 0.85rem;-->
+<!--     }-->
+
+<!--     .main-content {-->
+<!--         padding: 15px;-->
+<!--     }-->
+<!-- }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--<header>-->
+<!--    <div class="welcome">Welcome, <span th:text="${username}">User</span>!</div>-->
+<!--    <form th:action="@{/logout}" method="post">-->
+<!--        <button type="submit" class="logout">Logout</button>-->
+<!--    </form>-->
+<!--</header>-->
+
+<!--&lt;!&ndash; Sidebar &ndash;&gt;-->
+<!--<div class="sidebar">-->
+<!--    <div class="px-3">-->
+<!--        <div class="mb-4">-->
+<!--            <h6 class="text-uppercase text-muted small fw-bold">Complaint</h6>-->
+<!--            <ul class="nav flex-column">-->
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'new'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       th:href="@{/new}">New Complaint</a>-->
+<!--                </li>-->
+
+<!--&lt;!&ndash;                <li class="nav-item">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <a th:class="${activeTab == 'completed'} ? 'nav-link active' : 'nav-link'"&ndash;&gt;-->
+<!--&lt;!&ndash;                       href="#" th:href="@{/completed}">Completed</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                </li>&ndash;&gt;-->
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'my-resolved'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       th:href="@{/my-resolved-complaints}">-->
+<!--                        <i class="fas fa-check-circle"></i> Resolved-->
+<!--                    </a>-->
+<!--                </li>-->
+<!--&lt;!&ndash;                <li class="nav-item">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <a th:class="${activeTab == 'inprogress'} ? 'nav-link active' : 'nav-link'"&ndash;&gt;-->
+<!--&lt;!&ndash;                       href="#" th:href="@{/inprogress}">In Progress</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                </li>&ndash;&gt;-->
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'my-inprogress'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       th:href="@{/my-inprogress-complaints}">My In-Progress</a>-->
+<!--                </li>-->
+<!--&lt;!&ndash;                <li class="nav-item">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <a th:class="${activeTab == 'pending-complaints'} ? 'nav-link active' : 'nav-link'"&ndash;&gt;-->
+<!--&lt;!&ndash;                       th:href="@{/pending-complaints}">Pending Complaints</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                </li>&ndash;&gt;-->
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'my-complaints'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       th:href="@{/my-pending-complaints}">My Complaints</a>-->
+<!--                </li>-->
+<!--&lt;!&ndash;                <li class="nav-item">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <a th:class="${activeTab == 'history'} ? 'nav-link active' : 'nav-link'"&ndash;&gt;-->
+<!--&lt;!&ndash;                       href="#" th:href="@{/history}">Complaint History</a>&ndash;&gt;-->
+<!--&lt;!&ndash;                </li>&ndash;&gt;-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--            <h6 class="text-uppercase text-muted small fw-bold">Account</h6>-->
+<!--            <ul class="nav flex-column">-->
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'personalinfo'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       th:href="@{/personalinfo}">Personal Info</a>-->
+<!--                </li>-->
+<!--            </ul>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--&lt;!&ndash;&lt;!&ndash; Main Content &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;<div class="main-content">&ndash;&gt;-->
+<!--&lt;!&ndash;    <div class="container">&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="content">&ndash;&gt;-->
+<!--&lt;!&ndash;            <h1>Welcome to CMS Dashboard</h1>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            <div th:if="${activeTab == 'pending' or activeTab == null}">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="row">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="col-md-6">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="card">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="card-header">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <h5 class="card-title mb-0">Pending Complaints</h5>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="card-body">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <ul class="list-group">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <li class="list-group-item" th:each="complaint : ${pendingComplaints}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <span th:text="${complaint.title}"></span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <span class="badge bg-warning float-end">Pending</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <li class="list-group-item" th:if="${#lists.isEmpty(pendingComplaints)}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        No pending complaints&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="col-md-6">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="card">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="card-header">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <h5 class="card-title mb-0">Complaint Status</h5>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="card-body">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <li class="nav-item" role="presentation">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <button class="nav-link active" id="pills-inprogress-tab" data-bs-toggle="pill"&ndash;&gt;-->
+<!--&lt;!&ndash;                                                data-bs-target="#pills-inprogress" type="button" role="tab">In Progress</button>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <li class="nav-item" role="presentation">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <button class="nav-link" id="pills-completed-tab" data-bs-toggle="pill"&ndash;&gt;-->
+<!--&lt;!&ndash;                                                data-bs-target="#pills-completed" type="button" role="tab">Completed</button>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <div class="tab-content" id="pills-tabContent">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <div class="tab-pane fade show active" id="pills-inprogress" role="tabpanel">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <ul class="list-group">&ndash;&gt;-->
+<!--&lt;!&ndash;                                            <li class="list-group-item" th:each="complaint : ${inProgressComplaints}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span th:text="${complaint.title}"></span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span class="badge bg-info float-end">In Progress</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                            </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                            <li class="list-group-item" th:if="${#lists.isEmpty(inProgressComplaints)}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                No in progress complaints&ndash;&gt;-->
+<!--&lt;!&ndash;                                            </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <div class="tab-pane fade" id="pills-completed" role="tabpanel">&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <ul class="list-group">&ndash;&gt;-->
+<!--&lt;!&ndash;                                            <li class="list-group-item" th:each="complaint : ${completedComplaints}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span th:text="${complaint.title}"></span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span class="badge bg-success float-end">Completed</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                            </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                            <li class="list-group-item" th:if="${#lists.isEmpty(completedComplaints)}">&ndash;&gt;-->
+<!--&lt;!&ndash;                                                No completed complaints&ndash;&gt;-->
+<!--&lt;!&ndash;                                            </li>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            &lt;!&ndash; Make Complaint Form &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            <div th:if="${activeTab == 'make-complaint'}">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="card">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="card-header">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <h5 class="card-title mb-0">New Complaint</h5>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    <div class="card-body">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <form th:action="@{/submit-complaint}" method="post">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="mb-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label for="title" class="form-label">Title</label>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <input type="text" class="form-control" id="title" name="title" required>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="mb-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label for="description" class="form-label">Description</label>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <textarea class="form-control" id="description" name="description" rows="3" required></textarea>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <div class="mb-3">&ndash;&gt;-->
+<!--&lt;!&ndash;                                <label for="category" class="form-label">Category</label>&ndash;&gt;-->
+<!--&lt;!&ndash;                                <select class="form-select" id="category" name="category">&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <option value="technical">Technical</option>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <option value="billing">Billing</option>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <option value="service">Service</option>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    <option value="other">Other</option>&ndash;&gt;-->
+<!--&lt;!&ndash;                                </select>&ndash;&gt;-->
+<!--&lt;!&ndash;                            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                            <button type="submit" class="btn btn-primary">Submit Complaint</button>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </form>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Submit Complaint</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Reset and Base Styles */
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+     background-color: #f0f4f8;
+     color: #2d3748;
+     line-height: 1.6;
+     font-size: 16px;
+     overflow-x: hidden;
+ }
+
+ /* Header Styles */
+ header {
+     background: linear-gradient(135deg, #2b6cb0 0%, #4c51bf 100%);
+     color: #ffffff;
+     padding: 12px 20px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     position: fixed;
+     width: 100%;
+     top: 0;
+     z-index: 1000;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+ }
+
+ .welcome {
+     font-size: 1rem;
+     font-weight: 500;
+     margin-left: 260px;
+     letter-spacing: 0.02em;
+ }
+
+ .logout {
+     background-color: #e53e3e;
+     color: #ffffff;
+     border: none;
+     padding: 8px 18px;
+     border-radius: 20px;
+     cursor: pointer;
+     font-weight: 500;
+     font-size: 0.9rem;
+     transition: all 0.3s ease;
+ }
+
+ .logout:hover {
+     background-color: #c53030;
+     transform: scale(1.05);
+ }
+
+ .logout:active {
+     transform: scale(1);
+ }
+
+ /* Sidebar Styles */
+ .sidebar {
+     background: #1a202c;
+     color: #e2e8f0;
+     height: 100vh;
+     position: fixed;
+     width: 240px;
+     padding-top: 70px;
+     transition: width 0.3s ease;
+     overflow-y: auto;
+     box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+ }
+
+ .sidebar::-webkit-scrollbar {
+     width: 6px;
+ }
+
+ .sidebar::-webkit-scrollbar-thumb {
+     background: #4a5568;
+     border-radius: 10px;
+ }
+
+ .sidebar a {
+     color: #a0aec0;
+     text-decoration: none;
+     display: flex;
+     align-items: center;
+     padding: 12px 16px;
+     border-radius: 8px;
+     margin: 5px 8px;
+     font-size: 0.95rem;
+     font-weight: 500;
+     transition: all 0.3s ease;
+ }
+
+ .sidebar a:hover {
+     background-color: #2d3748;
+     color: #ffffff;
+     transform: translateX(3px);
+ }
+
+ .sidebar .active {
+     background-color: #2b6cb0;
+     color: #ffffff;
+     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+ }
+
+ .sidebar .text-muted {
+     color: #a0aec0 !important;
+     font-size: 0.85rem;
+     font-weight: 600;
+     text-transform: uppercase;
+     padding: 10px 16px;
+     margin-bottom: 8px;
+     letter-spacing: 0.05em;
+ }
+
+ /* Main Content Styles */
+ .main-content {
+     margin-left: 240px;
+     margin-top: 60px;
+     padding: 30px;
+     min-height: calc(100vh - 60px);
+     background-color: #f0f4f8;
+     transition: margin-left 0.3s ease;
+ }
+
+ .container {
+     background-color: #ffffff;
+     border-radius: 12px;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+     padding: 2.5rem;
+     max-width: 900px;
+     margin: 0 auto;
+ }
+
+ /* Heading Styles */
+ h2 {
+     text-align: center;
+     margin-bottom: 2rem;
+     color: #1a202c;
+     font-size: 1.8rem;
+     font-weight: 600;
+ }
+
+ /* Form Styles */
+ .form-group {
+     margin-bottom: 1.75rem;
+ }
+
+ .form-row {
+     display: flex;
+     gap: 1.5rem;
+     margin-bottom: 1.5rem;
+ }
+
+ .form-row > div {
+     flex: 1;
+ }
+
+ label {
+     display: block;
+     margin-bottom: 0.5rem;
+     font-weight: 500;
+     color: #2d3748;
+     font-size: 0.95rem;
+ }
+
+ input, select, textarea {
+     width: 100%;
+     padding: 0.85rem;
+     border: 1px solid #e2e8f0;
+     border-radius: 8px;
+     font-size: 0.95rem;
+     background-color: #f7fafc;
+     transition: all 0.3s ease;
+ }
+
+ input:focus, select:focus, textarea:focus {
+     outline: none;
+     border-color: #2b6cb0;
+     box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.2);
+     background-color: #ffffff;
+ }
+
+ input.is-invalid, select.is-invalid, textarea.is-invalid {
+     border-color: #e53e3e;
+     background-color: #fff5f5;
+ }
+
+ input.is-invalid:focus, select.is-invalid:focus, textarea.is-invalid:focus {
+     box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2);
+ }
+
+ textarea {
+     min-height: 140px;
+     resize: vertical;
+ }
+
+ /* Button Styles */
+ button {
+     width: 100%;
+     padding: 0.85rem;
+     background-color: #2b6cb0;
+     color: #ffffff;
+     border: none;
+     border-radius: 8px;
+     font-size: 1rem;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+
+ button:hover {
+     background-color: #2c5282;
+     transform: translateY(-2px);
+ }
+
+ button:active {
+     transform: translateY(0);
+ }
+
+ /* Messages */
+ .alert {
+     padding: 1rem;
+     margin-bottom: 1.75rem;
+     border-radius: 8px;
+     font-size: 0.9rem;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+ }
+
+ .alert-success {
+     background-color: #e6fffa;
+     color: #2f855a;
+     border: 1px solid #b2f5ea;
+ }
+
+ .alert-danger {
+     background-color: #fff5f5;
+     color: #e53e3e;
+     border: 1px solid #feb2b2;
+ }
+
+ .invalid-feedback {
+     color: #e53e3e;
+     font-size: 0.85rem;
+     margin-top: 0.3rem;
+ }
+
+ /* Responsive Design */
+ @media (max-width: 992px) {
+     .sidebar {
+         width: 200px;
+     }
+
+     .main-content {
+         margin-left: 200px;
+     }
+
+     .welcome {
+         margin-left: 220px;
+     }
+
+     .form-row {
+         flex-direction: column;
+         gap: 1rem;
+     }
+ }
+
+ @media (max-width: 768px) {
+     .sidebar {
+         width: 60px;
+         padding-top: 60px;
+     }
+
+     .sidebar a {
+         font-size: 0;
+         padding: 10px;
+         justify-content: center;
+     }
+
+     .sidebar a i {
+         font-size: 1.1rem;
+     }
+
+     .sidebar .text-muted {
+         display: none;
+     }
+
+     .main-content {
+         margin-left: 60px;
+         padding: 20px;
+     }
+
+     .welcome {
+         margin-left: 80px;
+         font-size: 0.9rem;
+     }
+
+     .container {
+         padding: 1.5rem;
+     }
+ }
+
+ @media (max-width: 576px) {
+     header {
+         padding: 10px 15px;
+     }
+
+     .welcome {
+         font-size: 0.85rem;
+     }
+
+     .logout {
+         padding: 6px 12px;
+         font-size: 0.85rem;
+     }
+
+     h2 {
+         font-size: 1.5rem;
+     }
+ }
+    </style>
+</head>
+<body>
+<header>
+    <div class="welcome">Welcome, <span th:text="${username}">User</span>!</div>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+</header>
+
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="px-3">
+        <div class="mb-4">
+            <h6 class="text-uppercase text-muted small fw-bold">Complaint</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'new'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/new}">New Complaint</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-resolved'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-resolved-complaints}">
+                        <i class="fas fa-check-circle"></i> Resolved
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-inprogress'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-inprogress-complaints}">My In-Progress</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-complaints'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-pending-complaints}">My Complaints</a>
+                </li>
+                <!--                <li class="nav-item">-->
+                <!--                    <a th:class="${activeTab == 'history'} ? 'nav-link active' : 'nav-link'"-->
+                <!--                       href="#" th:href="@{/history}">Complaint History</a>-->
+                <!--                </li>-->
+            </ul>
+        </div>
+        <div>
+            <h6 class="text-uppercase text-muted small fw-bold">Account</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'personalinfo'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/personalinfo}">Personal Info</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="container">
+        <h2>Submit a Complaint</h2>
+
+        <!-- Display success message if available -->
+        <div th:if="${successMessage}" class="alert alert-success">
+            <span th:text="${successMessage}"></span>
+        </div>
+
+        <!-- Display error message if available -->
+        <div th:if="${errorMessage}" class="alert alert-danger">
+            <span th:text="${errorMessage}"></span>
+        </div>
+
+        <form th:action="@{/new}" method="post" enctype="multipart/form-data" th:object="${complaintDto}">
+            <input type="hidden" th:field="*{subarnaId}">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" th:field="*{category}"
+                            th:classappend="${#fields.hasErrors('category')} ? 'is-invalid' : ''" required onchange="updateComplaintTypes()">
+                        <option value="">Select Category</option>
+                        <option value="water">Water</option>
+                        <option value="road">Road</option>
+                        <option value="electricity">Electricity</option>
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('category')}"
+                         th:errors="*{category}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="complaintType">Complaint Type</label>
+                    <select id="complaintType" th:field="*{complaintType}"
+                            th:classappend="${#fields.hasErrors('complaintType')} ? 'is-invalid' : ''" required>
+                        <option value="">Select Type</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('complaintType')}"
+                         th:errors="*{complaintType}"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" th:field="*{city}"
+                           th:classappend="${#fields.hasErrors('city')} ? 'is-invalid' : ''" required maxlength="50">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('city')}"
+                         th:errors="*{city}"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="wardNumber">Ward Number (1-32)</label>
+                    <input type="number" id="wardNumber" th:field="*{wardNumber}"
+                           th:classappend="${#fields.hasErrors('wardNumber')} ? 'is-invalid' : ''" required min="1" max="32">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('wardNumber')}"
+                         th:errors="*{wardNumber}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="street">Street Address</label>
+                <input type="text" id="street" th:field="*{street}"
+                       th:classappend="${#fields.hasErrors('street')} ? 'is-invalid' : ''" required maxlength="100">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('street')}"
+                     th:errors="*{street}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number (10 digits)</label>
+                <input type="tel" id="phone" th:field="*{phone}"
+                       th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid' : ''" required pattern="[0-9]{10}" placeholder="1234567890">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}"
+                     th:errors="*{phone}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload Image (Optional)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('imagePath')}"
+                     th:errors="*{imagePath}"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" th:field="*{description}"
+                          th:classappend="${#fields.hasErrors('description')} ? 'is-invalid' : ''" required></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}"
+                     th:errors="*{description}"></div>
+            </div>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Define complaint types for each category
+    const complaintTypes = {
+        water: [
+            {value: "leakage", text: "Water Leakage"},
+            {value: "low_pressure", text: "Low Water Pressure"},
+            {value: "no_supply", text: "No Water Supply"},
+            {value: "contamination", text: "Water Contamination"},
+            {value: "other_water", text: "Other Water Issue"}
+        ],
+        road: [
+            {value: "potholes", text: "Potholes"},
+            {value: "blocked", text: "Blocked Road"},
+            {value: "damaged", text: "Damaged Road Surface"},
+            {value: "drainage", text: "Poor Drainage"},
+            {value: "other_road", text: "Other Road Issue"}
+        ],
+        electricity: [
+            {value: "outage", text: "Power Outage"},
+            {value: "fluctuation", text: "Voltage Fluctuation"},
+            {value: "safety", text: "Electrical Safety Hazard"},
+            {value: "street_light", text: "Street Light Issue"},
+            {value: "other_electricity", text: "Other Electricity Issue"}
+        ]
+    };
+
+    function updateComplaintTypes() {
+        const categorySelect = document.getElementById('category');
+        const complaintTypeSelect = document.getElementById('complaintType');
+        const selectedCategory = categorySelect.value;
+
+        // Clear existing options except the first one
+        while (complaintTypeSelect.options.length > 1) {
+            complaintTypeSelect.remove(1);
+        }
+
+        // Add new options based on selected category
+        if (selectedCategory && complaintTypes[selectedCategory]) {
+            complaintTypes[selectedCategory].forEach(type => {
+                const option = new Option(type.text, type.value);
+                complaintTypeSelect.add(option);
+            });
+        }
+    }
+
+    // Initialize complaint types when page loads if a category is already selected
+    document.addEventListener('DOMContentLoaded', function() {
+        const categorySelect = document.getElementById('category');
+        if (categorySelect.value) {
+            updateComplaintTypes();
+
+            // Set the previously selected complaint type if it exists
+            const complaintTypeSelect = document.getElementById('complaintType');
+            const selectedType = complaintTypeSelect.getAttribute('data-selected');
+            if (selectedType) {
+                complaintTypeSelect.value = selectedType;
+            }
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pending Complaints</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Reset and Base Styles */
+       * {
+           margin: 0;
+           padding: 0;
+           box-sizing: border-box;
+       }
+
+       body {
+           font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+           background-color: #f0f4f8;
+           color: #2d3748;
+           line-height: 1.6;
+           font-size: 16px;
+           overflow-x: hidden;
+       }
+
+       /* Header Styles */
+       header {
+           background: linear-gradient(135deg, #2b6cb0 0%, #4c51bf 100%);
+           color: #ffffff;
+           padding: 12px 20px;
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           position: fixed;
+           width: 100%;
+           top: 0;
+           z-index: 1000;
+           box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+       }
+
+       .welcome {
+           font-size: 1rem;
+           font-weight: 500;
+           margin-left: 260px;
+           letter-spacing: 0.02em;
+       }
+
+       .logout {
+           background-color: #e53e3e;
+           color: #ffffff;
+           border: none;
+           padding: 8px 18px;
+           border-radius: 20px;
+           cursor: pointer;
+           font-weight: 500;
+           font-size: 0.9rem;
+           transition: all 0.3s ease;
+       }
+
+       .logout:hover {
+           background-color: #c53030;
+           transform: scale(1.05);
+       }
+
+       .logout:active {
+           transform: scale(1);
+       }
+
+       /* Sidebar Styles */
+       .sidebar {
+           background: #1a202c;
+           color: #e2e8f0;
+           height: 100vh;
+           position: fixed;
+           width: 240px;
+           padding-top: 70px;
+           transition: width 0.3s ease;
+           overflow-y: auto;
+           box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+       }
+
+       .sidebar::-webkit-scrollbar {
+           width: 6px;
+       }
+
+       .sidebar::-webkit-scrollbar-thumb {
+           background: #4a5568;
+           border-radius: 10px;
+       }
+
+       .sidebar a {
+           color: #a0aec0;
+           text-decoration: none;
+           display: flex;
+           align-items: center;
+           padding: 12px 16px;
+           border-radius: 8px;
+           margin: 5px 8px;
+           font-size: 0.95rem;
+           font-weight: 500;
+           transition: all 0.3s ease;
+       }
+
+       .sidebar a:hover {
+           background-color: #2d3748;
+           color: #ffffff;
+           transform: translateX(3px);
+       }
+
+       .sidebar .active {
+           background-color: #2b6cb0;
+           color: #ffffff;
+           box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+       }
+
+       .sidebar .text-muted {
+           color: #a0aec0 !important;
+           font-size: 0.85rem;
+           font-weight: 600;
+           text-transform: uppercase;
+           padding: 10px 16px;
+           margin-bottom: 8px;
+           letter-spacing: 0.05em;
+       }
+
+       /* Main Content Styles */
+       .main-content {
+           margin-left: 240px;
+           margin-top: 60px;
+           padding: 30px;
+           min-height: calc(100vh - 60px);
+           background-color: #f0f4f8;
+           transition: margin-left 0.3s ease;
+       }
+
+       /* Heading Styles */
+       h2 {
+           color: #1a202c;
+           font-size: 1.8rem;
+           font-weight: 600;
+           margin-bottom: 2rem;
+           text-align: left;
+       }
+
+       /* Table Styles */
+       .table-responsive {
+           margin-top: 1.5rem;
+           border-radius: 12px;
+           overflow: hidden;
+           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+           background-color: #ffffff;
+       }
+
+       .table {
+           margin-bottom: 0;
+           border-collapse: separate;
+           border-spacing: 0;
+       }
+
+       .table thead {
+           background: linear-gradient(45deg, #2b6cb0 0%, #4c51bf 100%);
+           color: #ffffff;
+       }
+
+       .table th {
+           font-weight: 600;
+           padding: 1rem;
+           font-size: 0.95rem;
+           text-transform: uppercase;
+           letter-spacing: 0.05em;
+       }
+
+       .table td {
+           padding: 1rem;
+           font-size: 0.9rem;
+           vertical-align: middle;
+           border-top: 1px solid #e2e8f0;
+       }
+
+       .table-striped tbody tr:nth-of-type(odd) {
+           background-color: #f7fafc;
+       }
+
+       .table-hover tbody tr:hover {
+           background-color: #edf2f7;
+       }
+
+       .badge.bg-warning {
+           background-color: #d69e2e !important;
+           color: #ffffff;
+           font-size: 0.8rem;
+           padding: 6px 12px;
+           border-radius: 12px;
+           font-weight: 500;
+       }
+
+       /* Alert Styles */
+       .alert {
+           padding: 1rem;
+           margin-bottom: 1.75rem;
+           border-radius: 8px;
+           font-size: 0.9rem;
+           box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+           border: none;
+       }
+
+       .alert-info {
+           background-color: #e6f3ff;
+           color: #2b6cb0;
+           border: 1px solid #bee3f8;
+       }
+
+       /* Responsive Design */
+       @media (max-width: 992px) {
+           .sidebar {
+               width: 200px;
+           }
+
+           .main-content {
+               margin-left: 200px;
+           }
+
+           .welcome {
+               margin-left: 220px;
+           }
+       }
+
+       @media (max-width: 768px) {
+           .sidebar {
+               width: 60px;
+               padding-top: 60px;
+           }
+
+           .sidebar a {
+               font-size: 0;
+               padding: 10px;
+               justify-content: center;
+           }
+
+           .sidebar a i {
+               font-size: 1.1rem;
+           }
+
+           .sidebar .text-muted {
+               display: none;
+           }
+
+           .main-content {
+               margin-left: 60px;
+               padding: 20px;
+           }
+
+           .welcome {
+               margin-left: 80px;
+               font-size: 0.9rem;
+           }
+
+           .table-responsive {
+               font-size: 0.85rem;
+           }
+
+           .table th, .table td {
+               padding: 0.75rem;
+           }
+       }
+
+       @media (max-width: 576px) {
+           header {
+               padding: 10px 15px;
+           }
+
+           .welcome {
+               font-size: 0.85rem;
+           }
+
+           .logout {
+               padding: 6px 12px;
+               font-size: 0.85rem;
+           }
+
+           h2 {
+               font-size: 1.5rem;
+           }
+
+           .table-responsive {
+               font-size: 0.8rem;
+           }
+
+           .table th, .table td {
+               padding: 0.5rem;
+           }
+       }
+    </style>
+</head>
+<body>
+<header>
+    <div class="welcome">Welcome, <span th:text="${username}">User</span>!</div>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="px-3">
+        <div class="mb-4">
+            <h6 class="text-uppercase text-muted small fw-bold">Complaint</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'new'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/new}">New Complaint</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-resolved'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-resolved-complaints}">
+                        <i class="fas fa-check-circle"></i> Resolved
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-inprogress'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-inprogress-complaints}">My In-Progress</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-complaints'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-pending-complaints}">My Complaints</a>
+                </li>
+<!--                <li class="nav-item">-->
+<!--                    <a th:class="${activeTab == 'history'} ? 'nav-link active' : 'nav-link'"-->
+<!--                       href="#" th:href="@{/history}">Complaint History</a>-->
+<!--                </li>-->
+            </ul>
+        </div>
+        <div>
+            <h6 class="text-uppercase text-muted small fw-bold">Account</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'personalinfo'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/personalinfo}">Personal Info</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <h2 class="mb-4">My Pending Complaints</h2>
+
+    <div th:if="${complaints.empty}" class="alert alert-info">
+        You don't have any pending complaints.
+    </div>
+
+    <div th:unless="${complaints.empty}" class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Location</th>
+                <th>Submitted On</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="complaint : ${complaints}">
+                <td th:text="${complaint.id}"></td>
+                <td th:text="${complaint.category}"></td>
+                <td th:text="${complaint.complaintType}"></td>
+                <td>
+                    <span th:text="${complaint.city}"></span>,
+                    Ward <span th:text="${complaint.wardNumber}"></span>,
+                    <span th:text="${complaint.street}"></span>
+                </td>
+                <td th:text="${#temporals.format(complaint.submission_date, 'dd-MM-yyyy HH:mm')}"></td>
+                <td>
+                    <span class="badge bg-warning" th:text="${complaint.status}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+<!--    <a href="/" class="btn btn-secondary">Back to Home</a>-->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

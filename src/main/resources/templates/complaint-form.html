@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Submit Complaint</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Your existing CSS styles */
+    </style>
+</head>
+<body>
+<div class="container mt-5 mb-5">
+    <div class="complaint-card">
+        <h2 class="form-header">
+            <i class="fas fa-file-alt me-2"></i>Submit a Complaint
+        </h2>
+
+        <div class="alert alert-danger" id="errorAlert" style="display: none;">
+            <ul id="errorList" class="mb-0"></ul>
+        </div>
+
+        <div class="alert alert-success" id="successAlert" style="display: none;">
+            <i class="fas fa-check-circle me-2"></i>Your complaint has been submitted successfully!
+        </div>
+
+        <div class="user-info">
+            <i class="fas fa-user me-2"></i>Submitting as: <span class="fw-bold" th:text="${#authentication.principal.username}"></span>
+        </div>
+
+        <form id="complaintForm" enctype="multipart/form-data" class="mt-4">
+            <!-- Hidden input for subarnaId -->
+            <input type="hidden" id="subarnaId" name="subarnaId" th:value="${#authentication.principal.id}">
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="category" class="form-label required-field">
+                        <i class="fas fa-tag field-icon"></i>Category
+                    </label>
+                    <select id="category" name="category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="water">Water</option>
+                        <option value="road">Road</option>
+                        <option value="electricity">Electricity</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="complaintType" class="form-label required-field">
+                        <i class="fas fa-exclamation-circle field-icon"></i>Complaint Type
+                    </label>
+                    <select id="complaintType" name="complaintType" class="form-select" required>
+                        <option value="">Select Type</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <label for="city" class="form-label required-field">
+                        <i class="fas fa-city field-icon"></i>City
+                    </label>
+                    <input type="text" id="city" name="city" class="form-control" required maxlength="50">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="wardNumber" class="form-label required-field">
+                        <i class="fas fa-map-marker-alt field-icon"></i>Ward Number (1-32)
+                    </label>
+                    <input type="number" id="wardNumber" name="wardNumber" class="form-control"
+                           required min="1" max="32">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="street" class="form-label required-field">
+                    <i class="fas fa-road field-icon"></i>Street Address
+                </label>
+                <input type="text" id="street" name="street" class="form-control" required maxlength="100">
+            </div>
+
+            <div class="mb-4">
+                <label for="phone" class="form-label required-field">
+                    <i class="fas fa-phone field-icon"></i>Phone Number (10 digits)
+                </label>
+                <input type="tel" id="phone" name="phone" class="form-control"
+                       required pattern="[0-9]{10}" placeholder="1234567890">
+            </div>
+
+            <div class="mb-4">
+                <label for="image" class="form-label">
+                    <i class="fas fa-image field-icon"></i>Upload Image (Optional)
+                </label>
+                <input type="file" id="image" name="image" class="form-control" accept="image/*">
+            </div>
+
+            <div class="mb-4">
+                <label for="description" class="form-label required-field">
+                    <i class="fas fa-comment-alt field-icon"></i>Description
+                </label>
+                <textarea id="description" name="description" class="form-control"
+                          rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit">
+                <i class="fas fa-paper-plane me-2"></i>Submit Complaint
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('complaintForm');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorList = document.getElementById('errorList');
+    const successAlert = document.getElementById('successAlert');
+
+    form.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        console.log("Form submission initiated");
+
+        // Clear previous messages
+        errorList.innerHTML = '';
+        errorAlert.style.display = 'none';
+        successAlert.style.display = 'none';
+
+        // Show loading state
+        const submitButton = form.querySelector('button[type="submit"]');
+        const originalButtonText = submitButton.innerHTML;
+        submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Submitting...';
+        submitButton.disabled = true;
+
+        try {
+            // Validate form fields first
+            if (!validateForm()) {
+                throw new Error("Please fill in all required fields correctly.");
+            }
+
+            // Create FormData for API request
+            const formData = new FormData();
+
+            // Add all form fields directly to FormData (instead of creating JSON string)
+            formData.append('category', document.getElementById('category').value);
+            formData.append('complaintType', document.getElementById('complaintType').value);
+            formData.append('city', document.getElementById('city').value);
+            formData.append('wardNumber', document.getElementById('wardNumber').value);
+            formData.append('street', document.getElementById('street').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('description', document.getElementById('description').value);
+            formData.append('subarnaId', document.getElementById('subarnaId').value);
+
+            // Add image if present
+            const imageFile = document.getElementById('image').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            console.log("Sending request to server...");
+
+            // Send the request with appropriate headers
+            const response = await fetch('/api/complaints', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include',
+            });
+
+            console.log("Response status:", response.status);
+
+            if (response.ok) {
+                const data = await response.json();
+                console.log("Success:", data);
+                successAlert.style.display = 'block';
+                form.reset();
+                successAlert.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Try to parse JSON error response
+                try {
+                    const errorData = await response.json();
+                    console.error("Error response:", errorData);
+                    errorAlert.style.display = 'block';
+
+                    if (typeof errorData === 'object' && errorData !== null) {
+                        // Handle structured error response
+                        if (Array.isArray(errorData)) {
+                            // If it's an array of errors
+                            errorData.forEach(error => {
+                                const li = document.createElement('li');
+                                li.textContent = error;
+                                errorList.appendChild(li);
+                            });
+                        } else if (errorData.message) {
+                            // If it has a message property
+                            const li = document.createElement('li');
+                            li.textContent = errorData.message;
+                            errorList.appendChild(li);
+                        } else {
+                            // If it's an object with field:message pairs
+                            Object.entries(errorData).forEach(([field, message]) => {
+                                const li = document.createElement('li');
+                                li.textContent = `${field}: ${message}`;
+                                errorList.appendChild(li);
+                            });
+                        }
+                    } else {
+                        // Handle string error
+                        const li = document.createElement('li');
+                        li.textContent = errorData.toString();
+                        errorList.appendChild(li);
+                    }
+                } catch (jsonError) {
+                    // If response is not JSON
+                    const li = document.createElement('li');
+                    li.textContent = `Server error (${response.status}): Please try again later.`;
+                    errorList.appendChild(li);
+                }
+
+                errorAlert.scrollIntoView({ behavior: 'smooth' });
+            }
+        } catch (error) {
+            console.error("Network or validation error:", error);
+            errorAlert.style.display = 'block';
+            const li = document.createElement('li');
+            li.textContent = error.message || 'Network error. Please check your connection and try again.';
+            errorList.appendChild(li);
+            errorAlert.scrollIntoView({ behavior: 'smooth' });
+        } finally {
+            submitButton.innerHTML = originalButtonText;
+            submitButton.disabled = false;
+        }
+    });
+
+    // Add form validation function
+    function validateForm() {
+        let isValid = true;
+
+        // Check all required fields
+        const requiredFields = form.querySelectorAll('[required]');
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                isValid = false;
+                field.classList.add('is-invalid');
+
+                // Add error message to the list
+                const li = document.createElement('li');
+                const fieldLabel = field.previousElementSibling ? field.previousElementSibling.textContent.trim() : field.name;
+                li.textContent = `${fieldLabel} is required`;
+                errorList.appendChild(li);
+            } else {
+                field.classList.remove('is-invalid');
+            }
+        });
+
+        // Phone validation (10 digits)
+        const phoneField = document.getElementById('phone');
+        if (phoneField.value && !phoneField.value.match(/^\d{10}$/)) {
+            isValid = false;
+            phoneField.classList.add('is-invalid');
+
+            const li = document.createElement('li');
+            li.textContent = 'Phone number must be 10 digits';
+            errorList.appendChild(li);
+        }
+
+        // Ward number validation (1-32)
+        const wardField = document.getElementById('wardNumber');
+        if (wardField.value) {
+            const wardNum = parseInt(wardField.value);
+            if (isNaN(wardNum) || wardNum < 1 || wardNum > 32) {
+                isValid = false;
+                wardField.classList.add('is-invalid');
+
+                const li = document.createElement('li');
+                li.textContent = 'Ward number must be between 1 and 32';
+                errorList.appendChild(li);
+            }
+        }
+
+        if (!isValid) {
+            errorAlert.style.display = 'block';
+        }
+
+        return isValid;
+    }
+
+    // Add input event listeners to clear validation errors
+    form.querySelectorAll('input, select, textarea').forEach(element => {
+        element.addEventListener('input', function() {
+            this.classList.remove('is-invalid');
+        });
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

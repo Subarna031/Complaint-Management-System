@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --dark-bg: #1a202c;
+            --darker-bg: #2d3748;
+            --light-bg: #f7fafc;
+            --white: #ffffff;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+            --success-color: #48bb78;
+            --danger-color: #f56565;
+            --warning-color: #ed8936;
+            --info-color: #4299e1;
+            --critical-color: #e53e3e;
+            --high-color: #f56565;
+            --medium-color: #ed8936;
+            --low-color: #38a169;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #edf2f7 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-title::before {
+            content: '\f071';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-bar {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 0;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+        }
+
+        .nav-bar a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .nav-bar a:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom-color: var(--primary-color);
+        }
+
+        .category-nav {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .category-nav-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-nav-title::before {
+            content: '\f0b0';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .category-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            background: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category-nav a:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-nav a.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .table-container {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0;
+        }
+
+        thead th {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1.25rem 1.5rem;
+            border: none;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 1.25rem 1.5rem;
+            border: none;
+            vertical-align: middle;
+            font-size: 0.95rem;
+        }
+
+        .complaint-id {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .category-badge {
+            background: linear-gradient(135deg, var(--info-color), #4299e1);
+            color: var(--white);
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .type-text {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .priority-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .priority-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: fit-content;
+        }
+
+        .priority-critical {
+            background: linear-gradient(135deg, #fed7d7, #feb2b2);
+            color: var(--critical-color);
+            border: 2px solid #fed7d7;
+        }
+
+        .priority-high {
+            background: linear-gradient(135deg, #fed7d7, #fecaca);
+            color: var(--high-color);
+            border: 2px solid #fecaca;
+        }
+
+        .priority-medium {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: var(--medium-color);
+            border: 2px solid #fde68a;
+        }
+
+        .priority-low {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: var(--low-color);
+            border: 2px solid #a7f3d0;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+
+        .status-resolved {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+
+        .status-in-progress {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+        }
+
+        .urgency-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .urgency-high {
+            background: var(--critical-color);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(229, 62, 62, 0.5);
+        }
+
+        .urgency-medium {
+            background: var(--medium-color);
+        }
+
+        .urgency-low {
+            background: var(--low-color);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+
+        .time-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .main-date {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .time-since {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .main-location {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .street-info {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-right: 0.5rem;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .action-btn:last-child {
+            margin-right: 0;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--warning-color), #dd6b20);
+        }
+
+        .btn-resolve {
+            background: linear-gradient(135deg, var(--success-color), #38a169);
+        }
+
+        .priority-score {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .critical-row {
+            background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%) !important;
+            border-left: 4px solid var(--critical-color);
+        }
+
+        .high-priority-row {
+            background: linear-gradient(135deg, #fff9f9 0%, #fef7f7 100%) !important;
+            border-left: 4px solid var(--high-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .table-wrapper {
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.75rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav-bar a {
+                padding: 0.75rem 1rem;
+                border-bottom: 1px solid var(--border-color);
+                border-radius: 0;
+            }
+
+            .category-links {
+                flex-direction: column;
+            }
+
+            .category-nav a {
+                justify-content: center;
+                text-align: center;
+            }
+
+            thead th,
+            tbody td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+            }
+
+            .priority-badge,
+            .status-badge {
+                font-size: 0.75rem;
+                padding: 0.375rem 0.75rem;
+            }
+
+            .action-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-section fade-in">
+        <h1 class="page-title" th:text="${categoryTitle}">Complaint Management</h1>
+    </div>
+
+    <div class="nav-bar fade-in">
+        <div class="nav-container">
+            <a href="/admin/complaints">
+                <i class="fas fa-exclamation-triangle"></i>
+                Complaints
+            </a>
+            <a href="/admin/users">
+                <i class="fas fa-users"></i>
+                Users
+            </a>
+            <a href="/logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="category-nav fade-in">
+        <div class="category-nav-title">Filter by Category</div>
+        <div class="category-links">
+            <a href="/admin/complaints" th:class="${activeCategory == null} ? 'active' : ''">
+                <i class="fas fa-list"></i>
+                All Complaints
+            </a>
+            <a href="/admin/complaints/water" th:class="${activeCategory == 'water'} ? 'active' : ''">
+                <i class="fas fa-tint"></i>
+                Water
+            </a>
+            <a href="/admin/complaints/road" th:class="${activeCategory == 'road'} ? 'active' : ''">
+                <i class="fas fa-road"></i>
+                Road
+            </a>
+            <a href="/admin/complaints/electricity" th:class="${activeCategory == 'electricity'} ? 'active' : ''">
+                <i class="fas fa-bolt"></i>
+                Electricity
+            </a>
+        </div>
+    </div>
+
+    <div class="table-container fade-in">
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th><i class="fas fa-hashtag"></i> ID</th>
+                    <th><i class="fas fa-tag"></i> Category</th>
+                    <th><i class="fas fa-info-circle"></i> Type</th>
+                    <th><i class="fas fa-exclamation"></i> Priority</th>
+                    <th><i class="fas fa-tasks"></i> Status</th>
+                    <th><i class="fas fa-calendar"></i> Submitted</th>
+                    <th><i class="fas fa-map-marker-alt"></i> Location</th>
+                    <th><i class="fas fa-cogs"></i> Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="complaint : ${complaints}">
+                    <td>
+                        <span class="complaint-id" th:text="${complaint.id}">001</span>
+                    </td>
+                    <td>
+                        <span class="category-badge" th:text="${#strings.capitalize(complaint.category)}">Water</span>
+                    </td>
+                    <td>
+                        <span class="type-text" th:text="${#strings.capitalize(#strings.replace(complaint.complaintType,'_',' '))}">Pipe Leakage</span>
+                    </td>
+                    <td>
+                        <div class="priority-container">
+                                    <span th:if="${complaint.priorityScore >= 40}" class="priority-badge priority-critical">
+                                        <span class="urgency-indicator urgency-high"></span> Critical
+                                    </span>
+                            <span th:if="${complaint.priorityScore < 40 and complaint.priorityScore >= 25}" class="priority-badge priority-high">
+                                        <span class="urgency-indicator urgency-high"></span> High
+                                    </span>
+                            <span th:if="${complaint.priorityScore < 25 and complaint.priorityScore >= 15}" class="priority-badge priority-medium">
+                                        <span class="urgency-indicator urgency-medium"></span> Medium
+                                    </span>
+                            <span th:if="${complaint.priorityScore < 15}" class="priority-badge priority-low">
+                                        <span class="urgency-indicator urgency-low"></span> Low
+                                    </span>
+                            <span class="priority-score" th:text="'Score: ' + ${complaint.priorityScore}">Score: 35</span>
+                        </div>
+                    </td>
+                    <td>
+                                <span th:switch="${complaint.status}">
+                                    <span th:case="'PENDING'" class="status-badge status-pending">
+                                        <i class="fas fa-clock"></i> Pending
+                                    </span>
+                                    <span th:case="'IN_PROGRESS'" class="status-badge status-in-progress">
+                                        <i class="fas fa-cog fa-spin"></i> In Progress
+                                    </span>
+                                    <span th:case="'RESOLVED'" class="status-badge status-resolved">
+                                        <i class="fas fa-check"></i> Resolved
+                                    </span>
+                                </span>
+                    </td>
+                    <td>
+                        <div class="time-info">
+                            <span class="main-date" th:text="${#temporals.format(complaint.submission_date, 'dd-MMM-yyyy HH:mm')}">15-Jan-2025 10:30</span>
+                            <span class="time-since"
+                                  th:if="${complaint.submission_date != null}"
+                                  th:text="'Submitted on ' + ${#temporals.format(complaint.submission_date, 'dd MMM')}">Submitted on 15 Jan</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="location-info">
+                            <span class="main-location" th:text="${complaint.city} + ', Ward ' + ${complaint.wardNumber}">Kathmandu, Ward 5</span>
+                            <span class="street-info" th:text="${complaint.street}">Main Street, Thamel</span>
+                        </div>
+                    </td>
+                    <td>
+                        <a th:href="@{'/admin/complaints/view/' + ${complaint.id}}" class="action-btn">
+                            <i class="fas fa-eye"></i>
+                            View
+                        </a>
+                        <!-- Uncomment these when ready to use
+                        <a th:if="${complaint.status != 'RESOLVED'}"
+                           th:href="@{'/admin/complaints/update-status/' + ${complaint.id} + '?status=IN_PROGRESS'}"
+                           class="action-btn btn-start">
+                            <i class="fas fa-play"></i>
+                            Start
+                        </a>
+                        <a th:if="${complaint.status == 'IN_PROGRESS'}"
+                           th:href="@{'/admin/complaints/update-status/' + ${complaint.id} + '?status=RESOLVED'}"
+                           class="action-btn btn-resolve">
+                            <i class="fas fa-check"></i>
+                            Resolve
+                        </a>
+                        -->
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(complaints)}">
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No complaints found for the selected category</p>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const rows = document.querySelectorAll('tbody tr');
+
+        rows.forEach(row => {
+            const priorityCell = row.querySelector('td:nth-child(4)');
+            if (priorityCell) {
+                const prioritySpan = priorityCell.querySelector('.priority-critical');
+                if (prioritySpan) {
+                    row.classList.add('critical-row');
+                } else {
+                    const highPrioritySpan = priorityCell.querySelector('.priority-high');
+                    if (highPrioritySpan) {
+                        row.classList.add('high-priority-row');
+                    }
+                }
+            }
+
+            // Make rows clickable (excluding action buttons)
+            row.addEventListener('click', function(e) {
+                if (!e.target.closest('a') && !e.target.closest('.action-btn')) {
+                    const viewLink = row.querySelector('a.action-btn');
+                    if (viewLink) {
+                        window.location = viewLink.href;
+                    }
+                }
+            });
+        });
+
+        // Add smooth scroll behavior for better UX
+        document.documentElement.style.scrollBehavior = 'smooth';
+    });
+</script>
+</body>
+</html>

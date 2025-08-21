@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Information</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --sidebar-bg: #2c3034;
+            --header-bg: #343a40;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f4f7fc;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-left: 270px;
+        }
+
+        .logout {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout:hover {
+            background-color: #bb2d3b;
+            transform: translateY(-1px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            width: 250px;
+            padding-top: 70px;
+            transition: var(--transition);
+        }
+
+        .sidebar .px-3 {
+            padding: 0 15px;
+        }
+
+        .sidebar h6 {
+            color: #adb5bd;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            padding-left: 15px;
+        }
+
+        .sidebar a {
+            color: #adb5bd;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 5px 10px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .sidebar a:hover {
+            background-color: #3b4148;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .sidebar .active {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: 250px;
+            margin-top: 60px;
+            padding: 30px;
+            min-height: calc(100vh - 60px);
+            transition: var(--transition);
+        }
+
+        .personal-info-card {
+            max-width: 750px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .personal-info-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .personal-info-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .personal-info-body {
+            padding: 35px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row .label {
+            width: 30%;
+            font-weight: 600;
+            color: #2c3034;
+            font-size: 1rem;
+        }
+
+        .info-row .value {
+            width: 70%;
+            color: #555;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            padding: 12px 24px;
+            margin-top: 25px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-custom:hover {
+            background-color: #3d41a1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+            }
+
+            .welcome {
+                margin-left: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding-top: 60px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .welcome {
+                margin-left: 20px;
+                font-size: 1rem;
+            }
+
+            .personal-info-card {
+                margin: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .info-row .label,
+            .info-row .value {
+                width: 100%;
+            }
+
+            .info-row .label {
+                margin-bottom: 8px;
+            }
+
+            .personal-info-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="welcome">Welcome, <span th:text="${username}">User</span>!</div>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="logout">Logout</button>
+    </form>
+</header>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="px-3">
+        <div class="mb-4">
+            <h6 class="text-uppercase text-muted small fw-bold">Complaint</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'new'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/new}">New Complaint</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-resolved'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-resolved-complaints}">
+                        <i class="fas fa-check-circle"></i> Resolved
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-inprogress'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-inprogress-complaints}">My In-Progress</a>
+                </li>
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'my-complaints'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/my-pending-complaints}">My Complaints</a>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h6 class="text-uppercase text-muted small fw-bold">Account</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a th:class="${activeTab == 'personalinfo'} ? 'nav-link active' : 'nav-link'"
+                       th:href="@{/personalinfo}">Personal Info</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="personal-info-card">
+        <div class="personal-info-header">
+            <h2>Personal Information</h2>
+        </div>
+        <div class="personal-info-body">
+            <div class="info-row">
+                <div class="label">User ID:</div>
+                <div class="value" th:text="${user.id}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Username:</div>
+                <div class="value" th:text="${user.username}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Email:</div>
+                <div class="value" th:text="${user.email}"></div>
+            </div>
+            <!-- <a href="/" class="btn-custom">Back to Home</a> -->
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
